@@ -1,11 +1,12 @@
 # Nmap File Reader
-This program is designed to take any readable file, extract information from it, and then use relevant information to conduct a series of Nmap scans. The program has four main files associated with it:
+This program is designed to take any readable file, extract information from it, and then use relevant information to conduct a series of Nmap scans. The program has five files associated with it:
 - check_file.py
 - data_gatherer.py
 - scan_builder.py
 - nmap_file_reader.py
+- nmap_reader_gui.py
 
-These four files form the codebase for all necessary functions of the program and are designed to work modularly. All program code is contained in these files and in-code documentation is present for ease-of-use and readability.
+These five files form the codebase for all necessary functions of the program and are designed to work modularly. All program code is contained in these files and in-code documentation is present for ease-of-use and readability.
 
 ## check_file.py
 ```Python
@@ -166,6 +167,56 @@ def read_file(filename: str) -> None
 ```
 This function is intended to be called in another file (e.g. ```nmap_file_reader.read_file("example filename")```) and is otherwise unused if the program is called from the command line.
 
+## nmap_reader_gui.py
+```Python
+import PySide6.QtWidgets as pyq
+from PySide6.QtCore import Qt
+from check_file import check_file
+from data_gatherer import parse_file
+from scan_builder import build_scans, output_scans
+```
+The functions imported are the minimum necessary functions to allow the GUI to function and provide proper output.
+
+```Python
+class MainWindow(pyq.QMainWindow)
+```
+This class serves as the main window for the program and allows the user to input a filename for parsing.
+
+```Python
+def __init__(self: pyq.QMainWindow) -> None
+```
+This creates a new instance of the ```MainWindow``` class and sets up the GUI as necessary for the program to function correctly.
+
+```Python
+def read(self: pyq.QMainWindow) -> None
+```
+This takes the input from the textbox in the main window and then uses that as the filename input in order to check and parse the file and then output the results of the scans.
+
+```Python
+def open_window(self: pyq.QMainWindow, text: str) -> None
+```
+This function creates a new instance of ```OutputWindow``` which is the GUI window used to display the scan output and opens it so that it is visible to the user.
+
+```Python
+class OutputWindow(pyq.QMainWindow)
+```
+This is the class of the secondary window pop up that contains the results of the nmap scans.
+
+```Python
+def __init__(self: pyq.QMainWindow)
+```
+This creates a new instance of the ```OutputWindow``` class.
+
+```Python
+def add_text(self: pyq.QMainWindow, new_text: str) -> None
+```
+This function sets the existing ```QLabel``` in the ```OutputWindow``` instance to the text of the nmap scan results.
+
+```Python
+def run_gui() -> None
+```
+This starts the GUI program and causes a new instance of ```MainWindow``` to open, thus allowing user interaction with the GUI version of the program.
+
 ## Important Notes
 
 In order to run this program, a valid version of <a href="https://www.python.org/downloads/">Python</a> 3.x is required.
@@ -183,3 +234,24 @@ In addition, Nmap, Python, and the Python Scripts folder must be added to the us
 ## Potential Issues
 
 Certain Nmap scans require administrative or sudo privileges to run. If the account running the scans does not possess these permissions, then certain scans will not be run.
+
+## Using the Program
+
+The program has two main modes of usage: CLI and GUI. The CLI version is run from the command line and returns the output to the command line. The GUI version is run from the GUI and outputs the results of the scans to a dedicated GUI window. Both perform scans in exactly the same manner, so the output should be completely congruent between the two modes.
+
+### CLI
+To use the CLI version, navigate to where the file ```nmap_file_reader.py``` is located and use ```python3 nmap_file_reader.py <filename>``` in your command line to run the program where ```<filename>``` is the name of your file.
+
+### GUI
+To use the GUI version, navigate to where the file ```nmap_file_reader.py``` is located and use ```python3 nmap_file_reader.py gui``` in your command line to start the GUI. After this, simply enter in the name of the file you wish to parse and click the ```Run``` button. This will start the scanning process and a new window should pop up containing the results of your scan.
+
+## Changelog
+### Beta v0.2
+- Added graphical user interface
+### Beta v0.1
+- Added command line interface functionality
+
+## Planned Updates
+- Human-readable output
+- Polished GUI
+- Output type selection
