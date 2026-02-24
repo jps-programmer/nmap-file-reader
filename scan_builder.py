@@ -79,7 +79,7 @@ def build_scans() -> None:
             break
         i += 1
 
-def output_scans() -> None:
+def output_scans(gui: int) -> None:
 
     """Prints the results of each nmap scan
 
@@ -88,8 +88,14 @@ def output_scans() -> None:
     Returns:
         None
     """
-
-    for item in go_list:
-        print(scanner.scan(item[0],item[1],item[2],item[3],item[4]))
+    if gui == 0:
+        for item in go_list:
+            print(scanner.scan(item[0],item[1],item[2],item[3],item[4]))
+        return None
+    elif gui == 1:
+        scans_string = ""
+        for item in go_list:
+            scans_string += f"{scanner.scan(item[0],item[1],item[2],item[3],item[4])}\n\n"
+        return scans_string
 
 scanner = nmap.PortScanner()

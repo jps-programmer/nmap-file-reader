@@ -16,6 +16,7 @@ from sys import argv
 from check_file import check_file
 from data_gatherer import parse_file
 from scan_builder import build_scans, output_scans
+from nmap_reader_gui import run_gui
 
 def read_file(filename: str) -> None:
 
@@ -30,11 +31,14 @@ def read_file(filename: str) -> None:
     if check_file(filename):
         parse_file(filename)
         build_scans()
-        output_scans()    
+        return output_scans(0)
 
-if len(argv) > 1:
-    filename: str = str(argv[1])
-    if check_file(filename):
-        parse_file(filename)
-        build_scans()
-        output_scans()
+if __name__ == "__main__":
+    if len(argv) > 1:
+        filename: str = str(argv[1])
+        if filename == "gui".lower():
+            run_gui()
+        elif check_file(filename):
+            parse_file(filename)
+            build_scans()
+            output_scans(0)
