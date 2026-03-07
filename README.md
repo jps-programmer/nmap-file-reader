@@ -246,6 +246,8 @@ To use the CLI version, navigate to where the file ```nmap_file_reader.py``` is 
 To use the GUI version, navigate to where the file ```nmap_file_reader.py``` is located and use ```python3 nmap_file_reader.py gui``` in your command line to start the GUI. After this, simply enter in the name of the file you wish to parse and click the ```Run``` button. This will start the scanning process and a new window should pop up containing the results of your scan.
 
 ## Changelog
+### Beta v0.2.1
+- Clarified licensing information
 ### Beta v0.2
 - Added graphical user interface
 ### Beta v0.1
@@ -255,3 +257,18 @@ To use the GUI version, navigate to where the file ```nmap_file_reader.py``` is 
 - Human-readable output
 - Polished GUI
 - Output type selection
+
+## Licenses
+This <b>application</b> is licensed under the <b>Apache License 2.0</b>
+
+The Apache License 2.0 can be accessed at https://www.apache.org/licenses/LICENSE-2.0
+
+See LICENSE.txt for the full text of the Apache License 2.0 License
+
+### PySide6 License
+PySide6 is licensed under the GNU Lesser General Public License version 3 (LGPLv3)
+
+The LGPLv3 license can be accessed at https://www.gnu.org/licenses/lgpl-3.0
+
+
+See PySide6_LICENSE.txt for the full text of the LGPLv3 License
