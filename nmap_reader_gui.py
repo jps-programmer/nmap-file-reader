@@ -12,6 +12,10 @@
    See the License for the specific language governing permissions and
    limitations under the License."""
 
+"""This program uses PySide6 which is licensed under the LGPLv3 License. 
+    
+   For more information, see https://www.qt.io/terms-conditions/"""
+
 import PySide6.QtWidgets as pyq
 from PySide6.QtCore import Qt
 from check_file import check_file
